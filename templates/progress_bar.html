@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Bar with Stages</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+        .progress-container {
+        {#width: 80%;#}{#max-width: 600px;#} position: relative;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: blueviolet;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-stages {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .stage {
+            position: absolute;
+            top: -10px;
+            font-size: 0.8rem;
+            width: 25%;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stage1 {
+            background-color: #4caf50;
+            left: 0%;
+        }
+
+        .stage2 {
+            background-color: #ff9800;
+            left: 25%;
+        }
+
+        .stage3 {
+            background-color: #2196f3;
+            left: 50%;
+        }
+
+        .stage4 {
+            background-color: #f44336;
+            left: 75%;
+        }
+
+        @keyframes loading {
+            from {
+                width: 0;
+            }
+            to {
+                width: var(--progress-width);
+            }
+        }
+
+    </style>
+</head>
+<body>
+<main style="text-align: center">
+    <h1>Progress...</h1>
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+        <div class="progress-stages">
+            <div class="stage stage1" data-percentage="25">Data Collection</div>
+            {% if weather_data.forecast_response|length >= 1 %}
+                <div class="stage stage2" data-percentage="50">Weather Report</div>
+                {% if weather_data.ai_suggestion|length >= 1 %}
+                    <div class="stage stage3" data-percentage="75">AI Suggestion</div>
+                    {% if weather_data.product_suggestion >= 1 %}
+                        <div class="stage stage4" data-percentage="100">Outfit</div>
+                    {% else %}
+                        <div class="stage stage4" data-percentage="0">Outfit</div>
+                    {% endif %}
+                {% else %}
+                    <div class="stage stage3" data-percentage="0">AI Suggestion</div>
+                    <div class="stage stage4" data-percentage="0">Outfit</div>
+                {% endif %}
+            {% else %}
+                <div class="stage stage2" data-percentage="0">Weather Report</div>
+                <div class="stage stage3" data-percentage="0">AI Suggestion</div>
+                <div class="stage stage4" data-percentage="0">Outfit</div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const progressBar = document.getElementById('progress-bar');
+        const stages = document.querySelectorAll('.stage');
+
+        let percentage = 0;
+        const targetPercentage = Math.max(...Array.from(stages).map(stage => parseInt(stage.getAttribute('data-percentage'))));
+        const interval = setInterval(() => {
+            if (percentage >= targetPercentage) {
+                percentage = targetPercentage; // Ensure it does not exceed the target
+                progressBar.style.setProperty('--progress-width', percentage + '%');
+                progressBar.style.animation = 'loading 1s ease-out forwards';
+
+                stages.forEach(stage => {
+                    const stagePercentage = parseInt(stage.getAttribute('data-percentage'));
+                    if (percentage >= stagePercentage) {
+                        stage.style.opacity = 1;
+                    } else {
+                        stage.style.opacity = 0.5;
+                    }
+                });
+
+                clearInterval(interval); // Stop the interval when target is reached
+            } else {
+                percentage += 1;
+                progressBar.style.setProperty('--progress-width', percentage + '%');
+                progressBar.style.animation = 'loading 1s ease-out forwards';
+
+                stages.forEach(stage => {
+                    const stagePercentage = parseInt(stage.getAttribute('data-percentage'));
+                    if (percentage >= stagePercentage) {
+                        stage.style.opacity = 1;
+                    } else {
+                        stage.style.opacity = 0.5;
+                    }
+                });
+            }
+        }, 20);
+    });
+
+</script>
+</body>
+</html>

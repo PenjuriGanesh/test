@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+    {% if weather_data %}
+        {% include 'progress_bar.html' %}
+        <section class="content-section">
+            <div class="content" data-aos="fade-top">
+                <h2 class="dh2">Data Collection</h2>
+
+                <div class="processing_data">
+                    <p><strong>City:</strong> {{ weather_data.city }}</p>
+                    <p><strong>Gender:</strong> {{ weather_data.gender }}</p>
+                    <p><strong>Forecast Type:</strong> {{ weather_data.forecast_type }}</p>
+                    <p><strong>Created At:</strong> {{ weather_data.created_at }}</p>
+                    <p><strong>Updated At:</strong> {{ weather_data.updated_at }}</p>
+                </div>
+
+                <h2 class="dh2">Weather Report </h2>
+                <div class="location">
+                    <h3>Location:</h3>
+                    <p>
+                        <strong> {{ weather_data.forecast_response.location.name }} </strong>,
+                        {{ weather_data.forecast_response.location.region }},
+                        {{ weather_data.forecast_response.location.country }}
+                    </p>
+                </div>
+                <div class="weather-info">
+                    <h3>Current Weather:</h3>
+                    <div style="display: flex; align-items: center;">
+                        <p style="margin: 0;">
+                            Condition: <strong>{{ weather_data.forecast_response.current.condition.text }}</strong>,
+                            <strong> Temperature:</strong>
+                            <strong>{{ weather_data.forecast_response.current.temp_c }} °C</strong> /
+                            <strong>{{ weather_data.forecast_response.current.temp_f }} °F</strong>
+                        </p>
+                        <img src="{{ weather_data.forecast_response.current.condition.icon }}" alt="Weather Icon"
+                             class="icon" style="margin-left: 10px;">
+                    </div>
+                    {% if weather_data.forecast_response.forecast|length == 0 %}
+                    {% else %}
+                        {% for data in weather_data.forecast_response.forecast.forecastday %}
+                            <strong> Date :</strong>  {{ data.date }} <br>
+                            <div style="display: flex; align-items: center;">
+                                <p style="margin: 0;">
+                                    Condition: <strong>{{ data.day.condition.text }}</strong>,
+                                    <strong> Temperature:</strong>
+                                    <strong>{{ data.day.avgtemp_c }} °C</strong> /
+                                    <strong>{{ data.day.avgtemp_f }} °F</strong>
+                                </p>
+                                <img src="{{ data.day.condition.icon }}" alt="Weather Icon"
+                                     class="icon" style="margin-left: 10px;">
+                            </div> <br>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+                <h2 class="dh2">AI Suggestion </h2>
+                <p>
+                    {% for data in  weather_data.ai_suggestion %}
+                        {{ data }} <br>
+                    {% endfor %}
+                </p>
+
+                <h2 class="dh2">Recommended Clothes </h2>
+                <p>
+                <div class="grid-container">
+                {% for data in weather_data.product_suggestion %}
+                    {% if data is mapping  %}
+                    <p>Hello</p>
+                        {% for key, value in data.items %}
+                            <div class="grid-item">
+                                <a href="{{ value }}" target="_blank">{{ key }} {{ forloop.counter }}</a>
+                                <br>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="grid-item">
+                            {% comment %} <p>{{data.items}} {% endcomment %}
+                                {% if data.items%}
+                                    {% for key,value in data.items %}
+                                    <a href="{{ value }}" target="_blank">{{ key }} {{ forloop.counter }}</a>
+                                    {% comment %} <p>product_suggestion</p> {% endcomment %}
+                                    <br>
+                                    {% endfor %}
+                                {%else%}
+                                <a href="{{ data }}" target="_blank"> {{ forloop.counter }}</a>
+                                {%endif%}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                </div>
+                </p>
+
+            </div>
+
+
+        </section>
+    {% else %}
+
+    {% endif %}
+{% endblock %}

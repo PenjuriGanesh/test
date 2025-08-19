@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <section class="content-section">
+        <div class="content" data-aos="fade-right">
+            <h2>Discover the Power of Our Products</h2>
+            <p>Select Gender</p>
+            <p>Choose whether you are male or female</p>
+           
+            <span class="step-number">01</span>
+
+            <p>Select Weather Forecast</p>
+            <p>Pick the weather forecast option for current or future days</p>
+            <span class="step-number">02</span>
+
+            <p>Submit Form</p>
+            <p>Submit the form to view the responses and AI suggestions</p>
+            <span class="step-number">03</span>
+
+            <p>View AI Suggestions and Recommended Products</p>
+            <p>Explore the AI suggestions and discover recommended products from Amazon and Flipkart</p>
+        </div>
+        <div class="form-section" data-aos="fade-left">
+            <form class="center-form" method="POST" action="">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

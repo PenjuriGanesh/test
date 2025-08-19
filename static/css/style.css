@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.header {
+    background: #009688;
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.header .tagline {
+    font-size: 1.2rem;
+}
+
+.content-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 2rem 0;
+    background: #fff;
+}
+
+.content, .form-section {
+    flex: 1 1 45%;
+    max-width: 45%;
+    padding: 2rem;
+}
+
+.content {
+    background: #fff;
+    margin: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.content h2 {
+    margin-bottom: 1rem;
+}
+
+.content p {
+    margin: 1rem 0;
+}
+
+.step-number {
+    display: inline-block;
+    background: #009688;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.form-section {
+    background: #009688;
+    color: white;
+    text-align: center;
+    margin: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.center-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    text-align: left;
+    width: 65%;
+}
+
+.center-form label {
+    display: block;
+    margin: 1rem 0 0.5rem;
+    color: blueviolet;
+    font-weight: bold;
+}
+
+.center-form input[type="text"],
+.center-form select,
+.center-form button {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.center-form button {
+    background: #009688;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.center-form button:hover {
+    background: #00796b;
+}
+
+.processing_data {
+    padding-left: 10%;
+}
+
+.dh2 {
+    margin-bottom: 1rem;
+    color: darkgreen;
+    text-decoration: underline;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+}
+
+.logo h1 {
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    color: darkgreen;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s, transform 0.3s;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    background: #009688;
+    transform: scale(1.1);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #333;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+}
+
+.styled-table {
+    width: 100%;
+    max-width: 1200px;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.styled-table thead {
+    background-color: #009688;
+    color: white;
+}
+
+.styled-table th, .styled-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.styled-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.styled-table .btn-view, .styled-table .btn-delete {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.2rem;
+    text-decoration: none;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.styled-table .btn-view {
+    background-color: #4caf50;
+}
+
+.styled-table .btn-view:hover {
+    background-color: #45a049;
+}
+
+.styled-table .btn-delete {
+    background-color: #f44336;
+}
+
+.styled-table .btn-delete:hover {
+    background-color: #e53935;
+}
+
+.links-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.grid-item {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
